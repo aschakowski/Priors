@@ -4,7 +4,7 @@ Schakowski, A., Deffner, D., Kortet, R., Niemelä, P.T., Kavelaars, M.M., Pykäl
 
 Paper here: https://doi.org/10.64898/2026.10.30.763071
 
-To reproduce analyses, an additional folder "data" has to be downloaded from ZENODO (10.5281/zenodo.23769205), and it has to be placed into the same working directory as the remaining folders.
+To reproduce analyses, an additional folder "data" has to be downloaded from ZENODO (DOI: 10.5281/zenodo.24898810), and it has to be placed into the same working directory as the remaining folders.
 
 "wrapper_script_ecological_knowledge.r" sources all helper scripts and runs analyses. 
 
