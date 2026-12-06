@@ -117,13 +117,9 @@ rm(list = c("package.check", "packages"))
 
 # https://vbaliga.github.io/verify-that-r-packages-are-installed-and-loaded/
 
-
 # key linking lake id 2022 and 2023
 key = cbind(y2023 = c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10),
             y2022 = c(7, 10, 6, 9, 8, 1, 2, 3, 5, 4))
 
-
-#install.packages("OpenImageR")
 #install.packages("magick")
-#library(magick)
-#library(OpenImageR)
+library(magick)

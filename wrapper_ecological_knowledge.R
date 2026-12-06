@@ -8,13 +8,13 @@
 # DESCRIPTION: This script loads helper scripts in succession to reproduce the
 # analyses reported in the paper.
 #
-# LAST UPDATED (DD/MM/YYYY): 06/10/2026
+# LAST UPDATED (DD/MM/YYYY): 19/11/2026
 #
 ################################################################################
 # set working directory
 # on linux server
 if (Sys.info()[1] == "Linux"){
-  setwd("")
+  setwd("/mnt/home/schakowski/MPIB-SRT/1136-icefish/private/reproduce_priors")
 } else {
   # on windows server
   setwd("")
@@ -25,6 +25,7 @@ getwd()
 
 # load library and functions
 source("functions/library.R")
+saveRDS(sessionInfo(), "session_info.rds")
 
 ################################################################################
 # set seed
@@ -32,7 +33,7 @@ source("functions/library.R")
 # global seed
 set.seed(20260610)
 
-# local seed for stan models
+# seed for stan models
 stan_seed = 20260610
 
 ################################################################################
@@ -42,10 +43,6 @@ stan_seed = 20260610
 # run data preparation script; prior areas
 source("0_data_preparation/1_extract_ecological_knowledge.R")
 extract_ecological_knowledge_data()
-
-# create figure 1
-source("0_data_preparation/2_create_figure_1.R")
-create_figure_1()
 
 ################################################################################
 # Step 1: Area nomination model: What features drive nomination?
@@ -124,6 +121,16 @@ source("4_success_prediction/1_run_success_models.R")
 run_success_models()
 
 ################################################################################
+# Step 4.5: Create figure 1
+################################################################################
+
+# create figure 1
+# this in part relies on data simulated during step 2, so the script is only run
+# at this stage.
+source("0_data_preparation/2_create_figure_1.R")
+create_figure_1()
+
+################################################################################
 # Step 5: Descriptive statistics in text
 ################################################################################
 # sample size
@@ -183,7 +190,7 @@ median(size)
 range(size)
 
 # descriptive data on foraging trips/spots
-spot_selection_data = fread("data/spot_selection_data_cleaned.csv")
+spot_selection_data = fread("data/spot_selection_data.csv")
 nrow(spot_selection_data)
 length(unique(spot_selection_data$track_id))
 length(unique(spot_selection_data$participant_id))
@@ -210,6 +217,8 @@ ecological_knowledge_polygons %>%
 ################################################################################
 # Step 6: Model estimates for tables
 ################################################################################
+
+# Table S3 (note, boundary, roughness, shore are reverse coded in the table)
 nomination_model = readRDS("data/processed_data/model_fit/nomination_models/f_roughness_fit.rds")
 print(nomination_model$summary(posterior::default_summary_measures()[1],quantiles = ~quantile(.,probs = c(0.025, 0.975)), variables = c("weights", "sigma_lake", "sigma_id", "sigma_trip"), "rhat"), n = 50)
 stan_data = readRDS("data/processed_data/stan_data_spot_selection.rds")
@@ -217,18 +226,20 @@ stan_data$N_ids
 stan_data$N_lakes
 stan_data$N_trips
 
+# Spot selection fit: table S4 (note, prior is reverse coded.)
+spot_selection_model_fit = readRDS("data/processed_data/model_fit/spot_selection_model/i_temporal_fit.rds")
 print(spot_selection_model_fit, max_rows= 20)
 print(spot_selection_model_fit$summary(posterior::default_summary_measures()[1],quantiles = ~quantile(.,probs = c(0.025, 0.975)), variables = c("weights","lambdas", "sigma_id", "sigma_trip", "sigma_lake")), n = 50)
 
 nomination_model = readRDS("data/processed_data/model_fit/nomination_models/g_confidence_fit.rds")
 print(nomination_model$summary(posterior::default_summary_measures()[1],quantiles = ~quantile(.,probs = c(0.025, 0.975)), variables = c("weights"), "rhat"), n = 50)
 
-# explored area models
+# explored area models (tables S7 + S8 + S9) (note, prior and loss reverse coded)
 area_model1 = readRDS("data/processed_data/area_model_1.rds")
 area_model2 = readRDS("data/processed_data/area_model_2.rds")
 area_model3 = readRDS("data/processed_data/area_model_3.rds")
 
-# validation model
+# validation model (table S17)
 validation_model = readRDS("data/processed_data/validation_model_results.rds")
 
 # spot selection model
@@ -249,7 +260,7 @@ spot_selection_fit$code()
 # 13: prior * social
 print(spot_selection_fit$summary(posterior::default_summary_measures()[1],quantiles = ~quantile(.,probs = c(0.025, 0.975)), variables = c("weights","lambdas", "sigma_lake", "sigma_id", "sigma_trip"), "rhat"), n = 100)
 
-# confidence
+# confidence (table S16)
 spot_selection_fit_conf = readRDS("data/processed_data/model_fit/spot_selection_model/h_confidence_fit.rds")
 spot_selection_fit_conf$code()
 print(spot_selection_fit_conf$summary(posterior::default_summary_measures()[1],quantiles = ~quantile(.,probs = c(0.025, 0.975)), variables = c("weights","lambdas", "sigma_lake", "sigma_id", "sigma_trip"), "rhat"), n = 100)
@@ -259,6 +270,7 @@ patch_leaving_model = readRDS("data/processed_data/model_fit/patch_leaving_model
 patch_leaving_model$code()
 print(patch_leaving_model$summary(posterior::default_summary_measures()[1],quantiles = ~quantile(.,probs = c(0.025, 0.975)), variables = c("beta","sigma_lake", "sigma_id", "sigma_trip"), "rhat"), n = 190)
 
+# spot leaving confidence (table S19)
 patch_leaving_model_conf = readRDS("data/processed_data/model_fit/patch_leaving_models/g_patch_leaving_model_confidence_fit.rds")
 patch_leaving_model_conf$code()
 print(patch_leaving_model_conf$summary(posterior::default_summary_measures()[1],quantiles = ~quantile(.,probs = c(0.025, 0.975)), variables = c("beta","sigma_lake", "sigma_id", "sigma_trip"), "rhat"), n = 190)
@@ -290,6 +302,53 @@ summary(model_ind_success_perc)
 summary(model_ind_success_patch_leaving)
 summary(model_ind_success_perc_patch_leaving)
 
+################################################################################
+# Data sets codebook
+################################################################################
+# catch_data.csv contains general trip information for each foraging trip.
+# camera_id: id of the camera assigned to person on this foraging trip
+# sex: self-disclosed sex (either male "m" or female "f")
+# catch: overall catch result in g
+# year_of_birth: birthyear of this particular person
+# day: day of the competition (1-5)
+# year: year of the competition (always 2023)
+# participant_id: ID of unique participant
+catch_data = fread("data/catch_data.csv")
+
+# spot_selection_data.csv contains data on the foraging locations used to fit 
+# the spot selection model.
+# step: distance walked after leaving the current spot
+# angle: turning angle between current and next foraging spot
+# total_catch: number of fish caught at current spot
+# x/y: x and y coordinates of this spot
+# time_start: time when individual starts angling at this location (in seconds since
+# competition start + 15 minutes transition time in the beginning)
+# time_end: time when individual stops angling at current spot
+# Return: either 0/1 depending on whether person did not or did catch at least 1
+# fish at current location.
+# camera_id, year, day correspond to unique foraging trip identifiers in the catch_data.csv
+spot_selection_data = fread("data/spot_selection_data.csv")
+
+# patch_leaving_data.csv contains time-series data for each angling spot used to
+# fit the spot-leaving model.
+# camera_id, day, year, participant_id correspond to the unique trip identifiers in catch_data.csv
+# sequence: angling sequence of this particular individual for this particular foraging trip 
+# (note, sequence does not always start at 1 and might have gaps, this is due to the way
+# the sequence id was computed but does not mean that angling sequences are missing in between.)
+# bin: time bin of this particular angling event. Bins were computed by aggregating events in 10s time bins. 
+# bin = x therefore corresponds to the time interval (x-1)*10 seconds to x*10 seconds since starting at this spot.
+# state: either 0 (not leave), or 1 (individual leaves spot)
+# reward: either 0 (no fish caught in time bin), or 1 (fish caught in time bin)
+patch_leaving_data = fread("data/patch_leaving_data.csv")
+
+# ecological_knowledge_polygons.rds is an R object containing data on prior beliefs marked
+# by each individual prior to their foraging trips.
+# camera_id, day correspond to the unique trip identifiers in catch_data.csv
+# nomination_id: number of areas marked by this individual on this particular foraging trip
+# color: color of the marked area (either green, red, or yellow)
+# confidence: associated confidence level (1-3)
+# x: spatial polygon object representing the marked area.
+ecological_knowledge_polygons = readRDS("data/ecological_knowledge_polygons.rds")
 
 ################################################################################
 # END
