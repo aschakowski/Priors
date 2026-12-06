@@ -8,11 +8,11 @@ To reproduce analyses, an additional folder "data" has to be downloaded from ZEN
 
 "wrapper_script_ecological_knowledge.r" sources all helper scripts and runs analyses. 
 
-Codebook
+# Codebook
 
 The folder "data" contains the primary data necessary to reproduce all results and analyses reported in the manuscript. In particular, the folder contains the files "spot_selection_data.csv" and "patch_leaving_data.csv" which contain the data used to fit the spot-selection and spot-leaving models, "catch_data.csv" containin general trip-level information, and "ecological_knowledge_polygons.rds" containing the digitized spatial beliefs.
 
-catch_data.csv contains general trip information for each foraging trip.
+## catch_data.csv contains general trip information for each foraging trip.
 
 camera_id: id of the camera assigned to person on this foraging trip
 
@@ -28,7 +28,8 @@ year: year of the competition (always 2023)
 
 participant_id: ID of unique participant
 
-spot_selection_data.csv contains data on the foraging locations used to fit the spot selection model.
+
+## spot_selection_data.csv contains data on the foraging locations used to fit the spot selection model.
 
 step: distance walked after leaving the current spot
 
@@ -47,7 +48,7 @@ Return: either 0/1 depending on whether person did not or did catch at least 1 f
 camera_id, year, day correspond to unique foraging trip identifiers in the catch_data.csv
 
 
-patch_leaving_data.csv contains time-series data for each angling spot used to fit the spot-leaving model.
+## patch_leaving_data.csv contains time-series data for each angling spot used to fit the spot-leaving model.
 
 camera_id, day, year, participant_id correspond to the unique trip identifiers in catch_data.csv
 
@@ -59,7 +60,7 @@ state: either 0 (not leave), or 1 (individual leaves spot)
 
 reward: either 0 (no fish caught in time bin), or 1 (fish caught in time bin)
 
-ecological_knowledge_polygons.rds is an R object containing data on prior beliefs marked
+## ecological_knowledge_polygons.rds is an R object containing data on prior beliefs marked
 by each individual prior to their foraging trips.
 
 camera_id, day correspond to the unique trip identifiers in catch_data.csv
@@ -72,7 +73,7 @@ confidence: associated confidence level (1-3)
 
 x: spatial polygon object representing the marked area.
 
-Software requirements
+# Software requirements
 
 The analysis code was written in R (v4.0.3.) Statistical models are fit using the Stan MCMC engine (v2.32.6) and cmdstanr (v0.8.1) packages, which require a C++ compiler. Installation instructions are available at https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started and https://mc-stan.org/cmdstanr/articles/cmdstanr.html. See also the Stan user guide at https://mc-stan.org/users/documentation. All other required R packages can be found in "functions/library.R"
 
