@@ -16,7 +16,7 @@ run_visualize_success_model <- function(stan_seed){
 ecological_knowledge_polygons = readRDS("data/ecological_knowledge_polygons_cleaned.rds")
 
 # Load foraging locations
-spot_selection_data = fread(file = "data/spot_selection_data_cleaned.csv")
+spot_selection_data = fread(file = "data/spot_selection_data.csv")
 
 # compute distance of each foraging location to nominated areas
 n_contained_collective_conf1 = n_contained_collective_conf2 = n_contained_collective_conf3 = n_contained_collective = contained_individual = confidence_closest_individual = vector()

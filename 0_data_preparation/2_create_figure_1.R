@@ -24,7 +24,7 @@ scene_im <- ggplot(mapping = aes(x = 1:max(dim(scene)), y = 1:max(dim(scene)))) 
   annotation_raster(scene, xmin = 1, xmax = dim(scene)[2], ymin = 1, ymax = dim(scene)[1]) +
   geom_point(alpha = 0) + 
   coord_fixed(ratio = 1, xlim = c(1, dim(scene)[2]),ylim = c(1, dim(scene)[1]), expand = 0) + 
-  labs(tag = "A") + 
+  labs(tag = "a") + 
   theme(panel.background = element_rect(fill = NA),
         axis.title.x = element_blank(),
         axis.title.y = element_blank(),
@@ -32,14 +32,13 @@ scene_im <- ggplot(mapping = aes(x = 1:max(dim(scene)), y = 1:max(dim(scene)))) 
         axis.text.y = element_blank(),
         panel.border = element_rect(colour = "black", fill=NA),
         legend.position = c(.9, .2),
-        plot.tag = element_text(size = 7, face = "bold"),
-        title = element_text(size = 7),
-        legend.text = element_text(size = 7),
-        legend.title = element_text(size = 7),
+        plot.tag = element_text(size = 18, face = "bold"),
+        title = element_text(size = 12),
+        legend.text = element_text(size = 9),
+        legend.title = element_text(size = 9),
         axis.ticks = element_blank(),
         legend.background = element_rect(colour = "white", fill = "white"),
         text = element_text(family = "sans"))
-
 scene_im
 
 # make facet from each picture
@@ -47,7 +46,7 @@ map_im <- ggplot(mapping = aes(x = 1:max(dim(map)), y = 1:max(dim(map)))) +
   annotation_raster(map, xmin = 1, xmax = dim(map)[2], ymin = 1, ymax = dim(map)[1]) +
   geom_point(alpha = 0) + 
   coord_fixed(ratio = 1, xlim = c(1, dim(map)[2]),ylim = c(1, dim(map)[1]), expand = 0) + 
-  labs(tag = "B") + 
+  labs(tag = "b") + 
   xlab("Longitude") +
   ylab("Latitude") +
   theme(panel.background = element_rect(fill = NA),
@@ -57,7 +56,7 @@ map_im <- ggplot(mapping = aes(x = 1:max(dim(map)), y = 1:max(dim(map)))) +
         axis.text.y = element_blank(),
         panel.border = element_rect(colour = "black", fill=NA),
         legend.position = c(.9, .2),
-        plot.tag = element_text(size = 7, face = "bold"),
+        plot.tag = element_text(size = 18, face = "bold"),
         title = element_text(size = 7),
         axis.ticks = element_blank(),
         legend.text = element_text(size = 7),
@@ -80,7 +79,7 @@ profile_transformed = st_transform(depth_profiles[[3]], "epsg:3067")
 #  geom_sf(alpha = .3)
 
 # select example trip
-spot_selection_data = fread(file = "data/spot_selection_data_cleaned.csv")
+spot_selection_data = fread(file = "data/spot_selection_data.csv")
 trip_tmp = 287
 spot_selection_data %>% 
   filter(day == 3) %>% 

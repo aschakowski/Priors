@@ -132,7 +132,7 @@ estimate_consensus <- function(){
   
   ################################################################################
   # load clusters
-  clusters = readRDS(file = "data/output/model_data.rds")
+  clusters = readRDS(file = "data/processed_data/model_data.rds")
   
   # loop through fitted models
   save_locations = c("data/processed_data/model_fit/nomination_models/a_random_fit.rds",
@@ -174,10 +174,10 @@ estimate_consensus <- function(){
   options(future.globals.maxSize = 500*1024^2)
   
   # save result
-  saveRDS(consensus_df, "data/output/consensus.rds")
+  saveRDS(consensus_df, "data/processed_data/consensus.rds")
   
   # read consensus df
-  consensus_df = readRDS("data/output/consensus.rds")
+  consensus_df = readRDS("data/processed_data/consensus.rds")
   
   ################################################################################
   # data consensus: repeat same analysis on actual data points
@@ -225,7 +225,7 @@ estimate_consensus <- function(){
   consensus_df = bind_rows(consensus_df, consensus_data)
   
   # save
-  saveRDS(consensus_df, "data/output/consensus.rds")
+  saveRDS(consensus_df, "data/processed_data/consensus.rds")
   
   ################################################################################
   # illustrate
@@ -531,4 +531,5 @@ estimate_consensus <- function(){
   ggsave(panel_simulations, file = "5_plots/panel_simulations.svg", 
          width = 18, height = 15, bg = "white", dpi = 300, units = "cm", device = svglite::svglite)
 
+  
 }

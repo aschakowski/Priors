@@ -97,7 +97,7 @@ run_model_comparison_patch_leaving <- function(){
                      "data/processed_data/model_fit/patch_leaving_models/comparison/e_loo_social.rds",
                      "data/processed_data/model_fit/patch_leaving_models/comparison/f_loo_prior.rds")
   
-  for (i in 1:length(fit_locations)){
+  for (i in 1:6){
     compute_waic(fit_location = fit_locations[i],
                  save_location = save_locations[i])
   }

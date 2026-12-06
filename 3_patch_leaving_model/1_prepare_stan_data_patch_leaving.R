@@ -33,8 +33,6 @@ prepare_stan_data_patch_leaving <- function(){
   ################################################################################
   # load angling data
   patch_leaving_data <- fread("data/patch_leaving_data.csv")
-  patch_leaving_data = patch_leaving_data %>% filter(!exclude) %>% filter(year == 2023)
-  patch_leaving_data = patch_leaving_data %>% group_by(day, year, camera_id) %>% mutate(n_spots = length(unique(spot_id)))
   
   # load participant ids
   catch_data <- read_csv("data/catch_data.csv")
@@ -159,7 +157,7 @@ prepare_stan_data_patch_leaving <- function(){
                                      bandwidths){
     
     # define cpp function for cluster export
-    sourceCpp("functions/fast_dist.cpp")
+     sourceCpp("functions/fast_dist.cpp")
     
     # get day and year
     tmp = lake_key[lake_key$lake_index == unique_lake_id, ]

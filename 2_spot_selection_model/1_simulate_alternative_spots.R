@@ -18,7 +18,7 @@ simulate_alternative_spots <- function(){
   ################################################################################
   
   # data contains information for all foraging locations
-  spot_selection_data = fread(file = "data/spot_selection_data_cleaned.csv")
+  spot_selection_data = fread(file = "data/spot_selection_data.csv")
   
   # Import competition areas
   competition_area = readRDS("data/study_lakes.rds")

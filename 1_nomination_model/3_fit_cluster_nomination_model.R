@@ -41,7 +41,7 @@ model_fit <- function(model_location, save_location, data_list, warmup, iteratio
   return()
   
 }
-  
+
 # extract log lik
 compute_waic <- function(fit_location, save_location){
   
@@ -67,7 +67,7 @@ compute_waic <- function(fit_location, save_location){
 } 
 
 # load cluster data
-clusters = readRDS(file = "data/output/simulated_clusters_eco.rds")
+clusters = readRDS(file = "data/processed_data/simulated_clusters_eco.rds")
 clusters$day = as.numeric(clusters$day)
 
 # load catch data
@@ -95,8 +95,8 @@ clusters = clusters %>% arrange(unique_id)
 #View(clusters %>% filter(unique_id == 1))
 
 # save model data
-saveRDS(clusters, file = "data/output/model_data.rds")
-model_data = readRDS(file = "data/output/model_data.rds")
+saveRDS(clusters, file = "data/processed_data/model_data.rds")
+model_data = readRDS(file = "data/processed_data/model_data.rds")
 
 ################################################################################
 # prepare stan data

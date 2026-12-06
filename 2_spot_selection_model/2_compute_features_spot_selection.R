@@ -146,7 +146,7 @@ extract_features <- function(){
     polygons = ecological_knowledge_polygons %>% filter(day == day_tmp & camera_id == id_tmp)
     
     # filter by option
-    polygons = polygons %>% filter(confidence %in% option)
+    #polygons = polygons %>% filter(confidence %in% option)
     
     # if no nomination, then everything set to 0 (will not affect estimates)
     if (nrow(polygons) == 0){
@@ -211,7 +211,7 @@ extract_features <- function(){
   
   ################################################################################
   # load spot selection data
-  spot_selection_data = fread(file = "data/spot_selection_data_cleaned.csv")
+  spot_selection_data = fread(file = "data/spot_selection_data.csv")
   
   # Load feature matrix
   Feature_matrix = readRDS(file = "data/processed_data/feature_matrix_spot_selection.rds")

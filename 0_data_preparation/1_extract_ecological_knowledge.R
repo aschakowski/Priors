@@ -479,6 +479,8 @@ brc_all = list(c(6942000, 640000),
 
 ################################################################################
 # create polygons for each day
+if (!file.exists("data/ecological_knowledge_polygons.rds")){
+  
 POLYGONS = list()
 for (day in 1:5){
   
@@ -540,6 +542,6 @@ gc()
 # set coordinate reference system
 st_crs(POLYGONS) <-"epsg:3067"
 saveRDS(POLYGONS, "data/ecological_knowledge_polygons.rds")
-
+}
 }
 ###################################### END #####################################

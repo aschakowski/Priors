@@ -15,7 +15,9 @@
 visualize_nomination_model <- function(){
   
 # Load nominated areas and depth profiles
-alternative_clusters = readRDS(file = "data/output/simulated_clusters.rds")
+alternative_clusters = readRDS(file = "data/processed_data/simulated_clusters_eco.rds")
+alternative_clusters = st_as_sf(alternative_clusters)
+
 competition_areas = readRDS(file = "data/study_lakes.rds")
 depth_profiles = readRDS("data/depth_profiles.rds")
 
@@ -126,6 +128,7 @@ plot_a1_displacement=ggplot() +
         plot.margin=unit(c(0, 0, 0, 0), "cm"))+
   labs(tag = "A", color = "Displacement (m) ", fill = "Condition") + 
   ggtitle("Displacement")
+
 plot_a1_displacement
 plot_a2_boundary=ggplot() + 
   geom_point(data = sampled_points, aes(x = x, y = y, color = -boundary), alpha = .6, size = .75) +
@@ -148,6 +151,7 @@ plot_a2_boundary=ggplot() +
         plot.margin=unit(c(0, 0, 0, 0), "cm"))+
   labs(tag = "B", color = "Boundary (m)", fill = "Condition") + 
   ggtitle("Boundary")
+
 plot_a3_depth=ggplot() + 
   geom_point(data = sampled_points, aes(x = x, y = y, color = depth), alpha = .6, size = .75) +
   geom_sf(data = st_intersection(example_area,example_lake)) + 
@@ -169,6 +173,7 @@ plot_a3_depth=ggplot() +
         plot.margin=unit(c(0, 0, 0, 0), "cm"))+
   labs(tag = "C", color = "Depth Curve (m)", fill = "Condition") + 
   ggtitle("Depth")
+
 plot_a4_shore=ggplot() + 
   geom_point(data = sampled_points, aes(x = x, y = y, color = -shore), alpha = .6, size = .75) +
   geom_sf(data = st_intersection(example_area,example_lake)) + 
@@ -190,6 +195,7 @@ plot_a4_shore=ggplot() +
         plot.margin=unit(c(0, 0, 0, 0), "cm"))+
   labs(tag = "D", color = "Probability", fill = "Condition") + 
   ggtitle("Shore")
+
 plot_a5_roughness=ggplot() + 
   geom_point(data = sampled_points, aes(x = x, y = y, color = -roughness), alpha = .6, size = .75) +
   geom_sf(data = st_intersection(example_area,example_lake)) + 
@@ -211,6 +217,7 @@ plot_a5_roughness=ggplot() +
         plot.margin=unit(c(0, 0, 0, 0), "cm"))+
   labs(tag = "E", color = "Probability", fill = "Condition") + 
   ggtitle("Roughness")
+
 plot_a6_prediction=ggplot() + 
   geom_point(data = sampled_points, aes(x = x, y = y, color = prediction), alpha = .6, size = .75) +
   geom_sf(data = st_intersection(example_area,example_lake)) + 
@@ -232,8 +239,8 @@ plot_a6_prediction=ggplot() +
         plot.margin=unit(c(0, 0, 0, 0), "cm"))+
   labs(tag = "F", color = "Probability", fill = "Condition") + 
   ggtitle("Prediction")
-plot_a6_prediction
 
+plot_a6_prediction
 # Parameter estimates
 lake_effects = model %>% 
   spread_draws(v_lake[lake, parameter]) %>% 

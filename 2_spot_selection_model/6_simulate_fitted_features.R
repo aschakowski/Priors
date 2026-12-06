@@ -129,7 +129,7 @@ fitted_features = do.call(rbind, fitted_features)
 # load ids to match back to dataset
 identifiers = readRDS(file = "data/processed_data/identifiers_spot_selection_model_key.rds")
 
-spot_selection_data = read.csv("data/spot_selection_data_cleaned.csv")
+spot_selection_data = read.csv("data/spot_selection_data.csv")
 
 identifiers$day = as.numeric(identifiers$day)
 identifiers$year = as.numeric(identifiers$year)

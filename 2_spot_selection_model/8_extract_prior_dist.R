@@ -87,7 +87,7 @@ extract_prior_dist <- function(){
   
   ################################################################################
   # load spot selection data
-  spot_selection_data = fread(file = "data/spot_selection_data_cleaned.csv")
+  spot_selection_data = fread(file = "data/spot_selection_data.csv")
   
   # Load feature matrix
   Feature_matrix = readRDS(file = "data/processed_data/feature_matrix_trip_selection.rds")

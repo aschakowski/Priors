@@ -17,7 +17,7 @@ extract_ecological_properties <- function(){
   depth_profiles = readRDS("data/depth_profiles.rds")
   
   # load simulated clusters
-  simulated_clusters = readRDS("data/output/simulated_clusters.rds")
+  simulated_clusters = readRDS("data/processed_data/simulated_clusters.rds")
   
   # check whether translation has worked
   #simulated_clusters %>% 
@@ -167,7 +167,7 @@ extract_ecological_properties <- function(){
            shore_scaled = (shore - mean_shore) / sd_shore,
            displacement_scaled = (displacement - mean_displacement) / sd_displacement,
            boundary_scaled = (boundary - mean_boundary) / sd_boundary)
-  saveRDS(clusters_full, file = "data/output/simulated_clusters_eco.rds")
+  saveRDS(clusters_full, file = "data/processed_data/simulated_clusters_eco.rds")
   
 }
 ################################################################################

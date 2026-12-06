@@ -57,12 +57,12 @@ simulate_alternative_nominations <- function(){
   saveRDS(areas, file = "data/ecological_knowledge_polygons.rds")
   
   # filter out areas with missing confidence ratings
+  areas = readRDS("data/ecological_knowledge_polygons.rds")
   areas = areas %>% 
     filter(!is.na(confidence))
   
   # filter out areas with too small areas
   area_size = st_area(areas) %>% drop_units() #in sqm
-  areas = areas[area_size > 10,]
   
   # filter out areas that clearly lie outside the competition arena.
   # load competition areas
@@ -76,19 +76,19 @@ simulate_alternative_nominations <- function(){
     
     # competition arena
     arena = competition_areas[[as.numeric(day_tmp)]]
-    tmp = (st_area(st_intersection(st_geometry(arena), areas[i,])) / st_area(areas[i,])) %>% drop_units() > .5
+    tmp = (st_area(st_intersection(areas[i,], st_geometry(arena))) / st_area(areas[i,])) %>% drop_units()
     
-    if (length(tmp)==0){
-      intersection[i] = FALSE
+    if (length(tmp) == 0){
+      intersection[i] = 0
     } else {
-      intersection[i] = TRUE
+      intersection[i] = tmp
     }
     
   }
   
-  # 3 areas filtered out
-  table(intersection)
-  areas = areas[intersection, ]
+  # 2 area filtered out.
+  areas[intersection<.2,]
+  areas = areas[intersection>.2, ]
   
   # assign unique id to each area
   areas$unique_id = as.numeric(as.factor(paste(areas$camera_id, areas$day, areas$nomination_id)))
@@ -236,7 +236,7 @@ simulate_alternative_nominations <- function(){
   alternative_clusters = bind_rows(alternative_clusters, areas)
   
   # save results
-  saveRDS(alternative_clusters, file = "data/output/simulated_clusters.rds")
+  saveRDS(alternative_clusters, file = "data/processed_data/simulated_clusters.rds")
   
 ################################################################################
 # END

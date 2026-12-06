@@ -15,7 +15,7 @@ run_success_models <- function(){
 catch_data <- read_csv("data/catch_data.csv")
 
 # Load successful/unsuccessful spots
-spot_selection_data = fread(file = "data/spot_selection_data_cleaned.csv")
+spot_selection_data = fread(file = "data/spot_selection_data.csv")
 spot_selection_data = spot_selection_data %>% group_by(day, year, camera_id) %>% summarize(perc_success = mean(Return),
                                                                                            n_spots = n())
 # load model key
@@ -72,7 +72,8 @@ catch_results_trip = left_join(spot_selection_parameters, catch_results_trip) %>
 # priors
 if (!file.exists("data/processed_data/spot_selection_success_prediction_catch.rds")){
 priors_success_model1 <- c(prior(normal(0,1), class = b),
-                           prior(exponential(1), class = sd))
+                           prior(exponential(1), class = sd),
+                           prior(normal(0,2), dpar = "hu"))
 model_ind_success = brms::brm(data = catch_results_trip, 
                               formula = brmsformula(catch ~ 1 + parameter_3 + parameter_4 + parameter_5 + parameter_6 + 
                                                       (1 + parameter_3 + parameter_4 + parameter_5 + parameter_6 | lake) + 
@@ -88,6 +89,9 @@ model_ind_success = brms::brm(data = catch_results_trip,
 }
 
 if(!file.exists("data/processed_data/spot_selection_success_prediction_perc.rds")){
+priors_success_model2 <- c(prior(normal(0,1), class = b),
+                           prior(exponential(1), class = sd),
+                           prior(normal(0,2), dpar = "zi"))
 model_ind_success_perc =brms::brm(data = catch_results_trip, 
                                     formula = brmsformula(perc_success ~ 1 + parameter_3 + parameter_4 + parameter_5 + parameter_6 + 
                                                             (1 + parameter_3 + parameter_4 + parameter_5 + parameter_6 | lake) + 
@@ -98,7 +102,8 @@ model_ind_success_perc =brms::brm(data = catch_results_trip,
                                                             (1 + parameter_3 + parameter_4 + parameter_5 + parameter_6 | id)),
                                     family = zero_inflated_beta(),
                                     chains = 4,
-                                    cores = 4)
+                                    cores = 4,
+                                  prior = priors_success_model2)
 }
 
 ################################################################################
@@ -145,9 +150,6 @@ catch_results_trips_patch_leaving = left_join(patch_leaving_parameters, catch_re
 # run models 
 # lognormal regression model
 
-# priors
-priors_success_model1 <- c(prior(normal(0,1), class = b),
-                           prior(exponential(1), class = sd))
 if (!file.exists("data/processed_data/patch_leaving_success_prediction_catch.rds")){
 model_ind_success_patch_leaving = brms::brm(data = catch_results_trips_patch_leaving, 
                                             formula = brmsformula(catch ~ 1 + parameter_1 + parameter_2 + parameter_3 + parameter_4 + parameter_5 + parameter_6 + parameter_7 +
@@ -163,8 +165,6 @@ model_ind_success_patch_leaving = brms::brm(data = catch_results_trips_patch_lea
                                             prior = priors_success_model1)
 }
 
-priors_success_model2 <- c(prior(normal(0,1), class = b),
-                           prior(exponential(1), class = sd))
 if (!file.exists("data/processed_data/patch_leaving_success_prediction_perc.rds")){
 model_ind_success_perc_patch_leaving =brms::brm(data = catch_results_trip, 
                                                 formula = brmsformula(perc_success ~ 1 + parameter_1 + parameter_2 + parameter_3 + parameter_4 + parameter_5 + parameter_6 + parameter_7 + 

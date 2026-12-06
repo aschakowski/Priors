@@ -180,7 +180,7 @@ visualize_patch_leaving <- function(){
   ggsave(panel_tmp_results, file = "5_plots/panel_tmp_results.png", 
          width = 12,height = 6, bg = "white", dpi = 600, units = "cm")
   ggsave(panel_tmp_results, file = "5_plots/panel_tmp_results.svg", 
-         width = 12,height = 6, bg = "white", dpi = 600, units = "cm", device = svglite::svglite())
+         width = 12,height = 6, bg = "white", dpi = 600, units = "cm", device = svglite::svglite)
   ggsave(panel_tmp_results, file = "5_plots/panel_tmp_results.pdf", 
          width = 12,height = 6, bg = "white", dpi = 600, units = "cm")
   

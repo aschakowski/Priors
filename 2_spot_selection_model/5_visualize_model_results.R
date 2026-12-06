@@ -17,7 +17,7 @@ visualize_model_results <- function(){
   ################################################################################
   # first need to compute the spatial features based on fitted bandwidth parameters
   # sourcing helper function to do so
-  source("3_spot_selection_model/scripts/simulate_fitted_features.r")
+  source("2_spot_selection_model/6_simulate_fitted_features.r")
   simulate_fitted_features()
   
   ################################################################################
@@ -30,7 +30,7 @@ visualize_model_results <- function(){
   spot_selection_model_fit = readRDS("data/processed_data/model_fit/spot_selection_model/i_temporal_fit.rds")
  
   # spot data containing all angling spots
-  spot_selection_data = fread(file = "data/spot_selection_data_cleaned.csv")
+  spot_selection_data = fread(file = "data/spot_selection_data.csv")
   
   # idnetifiers
   identifiers_spot_selection = readRDS("data/processed_data/identifiers_spot_selection_model_key.rds")
@@ -418,15 +418,15 @@ visualize_model_results <- function(){
   # descriptive results of prior use
   ##############################################################################
   # step 1: run random trip rotations
-  source("3_spot_selection_model/7_simulate_alternative_trip.R")
+  source("2_spot_selection_model/7_simulate_alternative_trip.R")
   sim_trip()
   
   # extract prior distance for random trips
-  source("3_spot_selection_model/8_extract_prior_dist.R")
+  source("2_spot_selection_model/8_extract_prior_dist.R")
   extract_prior_dist()
   
   # use model without temporal effects for "marginal" trip estimates (average across time)
-  spot_selection_model_fit = readRDS("data/processed_data/model_fit/spot_selection_model/g_cond_social_fit.rds")
+  spot_selection_model_fit = readRDS("data/processed_data/model_fit/spot_selection_model/i_temporal_fit.rds")
   trip_estimates = spot_selection_model_fit %>% 
     spread_draws(v_trip[trip, parameter]) %>% 
     group_by(trip, parameter) %>% 
@@ -650,8 +650,8 @@ visualize_model_results <- function(){
     geom_hline(yintercept = 0, linetype = "dashed")+
     xlab("Prior Belief Use") + 
     labs(tag = "A")+
-    geom_point(aes(y = -trip_estimates$parameter_3[trip_estimates$trip == 86], x = -trip_estimates$parameter_6[trip_estimates$trip == 86]),  alpha = .6, color = "red", size = 1.5) + 
-    geom_point(aes(y = -trip_estimates$parameter_3[trip_estimates$trip == 65], x = -trip_estimates$parameter_6[trip_estimates$trip == 65]),  alpha = .6, color = "red", size = 1.5) + 
+    annotate("point", y = -trip_estimates$parameter_3[trip_estimates$trip == 86], x = -trip_estimates$parameter_6[trip_estimates$trip == 86],  alpha = .6, color = "red", size = 1.5) + 
+    annotate("point",y = -trip_estimates$parameter_3[trip_estimates$trip == 65], x = -trip_estimates$parameter_6[trip_estimates$trip == 65],  alpha = .6, color = "red", size = 1.5) + 
     annotate("text", y = -trip_estimates$parameter_3[trip_estimates$trip == 86], x = -trip_estimates$parameter_6[trip_estimates$trip == 86]-0.2, label = "C")+
     annotate("text", y = -trip_estimates$parameter_3[trip_estimates$trip == 65], x = -trip_estimates$parameter_6[trip_estimates$trip == 65]-0.2, label = "D")+
     ylab("Attraction to Successful Spots") + 
@@ -681,8 +681,8 @@ visualize_model_results <- function(){
     scale_x_continuous(breaks = seq(from = -3, to = 3, by = 1)) +
     xlab("Prior Belief Use") + 
     labs(tag = "B")+
-    geom_point(aes(y = -trip_estimates$parameter_4[trip_estimates$trip == 86], x = -trip_estimates$parameter_6[trip_estimates$trip == 86]),  alpha = .6, color = "red", size = 1.5) + 
-    geom_point(aes(y = -trip_estimates$parameter_4[trip_estimates$trip == 65], x = -trip_estimates$parameter_6[trip_estimates$trip == 65]),  alpha = .6, color = "red", size = 1.5) + 
+    annotate("point", y = -trip_estimates$parameter_4[trip_estimates$trip == 86], x = -trip_estimates$parameter_6[trip_estimates$trip == 86],  alpha = .6, color = "red", size = 1.5) + 
+    annotate("point", y = -trip_estimates$parameter_4[trip_estimates$trip == 65], x = -trip_estimates$parameter_6[trip_estimates$trip == 65],  alpha = .6, color = "red", size = 1.5) + 
     annotate("text", y = -trip_estimates$parameter_4[trip_estimates$trip == 86], x = -trip_estimates$parameter_6[trip_estimates$trip == 86] - .2, label = "C")+
     annotate("text", y = -trip_estimates$parameter_4[trip_estimates$trip == 65], x = -trip_estimates$parameter_6[trip_estimates$trip == 65] - .2, label = "D")+
     ylab("Avoidance of Unsuccessful Spots") + 
